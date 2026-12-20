@@ -1,26 +1,14 @@
-import streamlit as st
+import os
 import pandas as pd
-import plotly.express as px
-import plotly.graph_objects as go
-from datetime import datetime
+import streamlit as st
 
-# -----------------------------
-# Page Config
-# -----------------------------
-st.set_page_config(
-    page_title="美妝競品價格監控儀表板 | Competitor Price Intelligence",
-    page_icon="💄",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
-
-# -----------------------------
-# Load Data
-# -----------------------------
 @st.cache_data
 def load_data():
-    df = pd.read_csv("competitor_prices.csv")
-    df["date"] = pd.to_datetime(df["date"])
+    # 取得 app.py 目前所在的資料夾路徑
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    # 組合出 competitor_prices.csv 的完整路徑
+    csv_path = os.path.join(current_dir, "competitor_prices.csv")
+    df = pd.read_csv(csv_path)
     return df
 
 df = load_data()
